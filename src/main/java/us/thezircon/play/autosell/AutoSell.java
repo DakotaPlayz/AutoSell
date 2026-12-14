@@ -90,6 +90,9 @@ public final class AutoSell extends JavaPlugin implements TabExecutor {
                 if (getConfig().getStringList("disabled-worlds").contains(p.getWorld().getName())) continue;
                 // Don't sell while a container/shop menu is open or a stack is on the cursor.
                 if (p.getOpenInventory().getTopInventory().getType() != InventoryType.CRAFTING || !empty(p.getItemOnCursor())) continue;
+                // A full storage inventory has no empty hotbar or main inventory slots.
+                // Partial stacks count as occupied; armor and offhand are not storage.
+                if (!isStorageFull(p.getInventory())) continue;
                 sellEligible(p, mode);
             }
         } catch (ReflectiveOperationException | RuntimeException ex) {
@@ -102,6 +105,13 @@ public final class AutoSell extends JavaPlugin implements TabExecutor {
     }
 
     private static boolean empty(ItemStack stack) { return stack == null || stack.getType().isAir() || stack.getAmount() <= 0; }
+
+    private static boolean isStorageFull(PlayerInventory inventory) {
+        for (ItemStack stack : inventory.getStorageContents()) {
+            if (empty(stack)) return false;
+        }
+        return true;
+    }
 
     private void sellEligible(Player p, Mode mode) throws ReflectiveOperationException {
         PlayerInventory live = p.getInventory();
@@ -162,8 +172,8 @@ public final class AutoSell extends JavaPlugin implements TabExecutor {
         saveModes();
         switch (next) {
             case OFF -> p.sendMessage("§6AutoSell §7» §cDisabled.");
-            case ON -> p.sendMessage("§6AutoSell §7» §aEnabled. Shop-priced items in inventory and hotbar sell automatically. Modified items are protected.");
-            case ALL -> p.sendMessage("§6AutoSell §7» §eALL mode: every shop-matching storage item can sell, including hotbar and exact-match custom items. Use /autosell off to stop.");
+            case ON -> p.sendMessage("§6AutoSell §7» §aEnabled. Shop-priced items sell when your inventory is full. Modified items are protected.");
+            case ALL -> p.sendMessage("§6AutoSell §7» §eALL mode: when your inventory is full, every shop-matching storage item can sell, including hotbar and exact-match custom items. Use /autosell off to stop.");
         }
         return true;
     }
