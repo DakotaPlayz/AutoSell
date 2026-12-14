@@ -6,8 +6,8 @@ Build using Java 25 and Maven (`mvn clean verify`) or the included GitHub Action
 
 ## Commands
 - `/autosell` — toggle normal mode on/off.
-- `/autosell on` — sell eligible plain items in the 27 main inventory slots, excluding hotbar, metadata-bearing items and configured protected materials.
-- `/autosell all` — explicitly allow selling every shop-matching item in the 36 storage slots, including hotbar and matching custom items. Armor/offhand remain excluded.
+- `/autosell on` — sell eligible plain items in all 36 storage slots (including hotbar), excluding metadata-bearing items and configured protected materials.
+- `/autosell all` — explicitly allow selling every shop-matching item in the 36 storage slots, including matching custom items. Armor/offhand remain excluded.
 - `/autosell off` — disable.
 - `/autosell status` — show saved mode.
 
