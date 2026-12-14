@@ -110,7 +110,7 @@ public final class AutoSell extends JavaPlugin implements TabExecutor {
         for (int i = 0; i < storage.length; i++) {
             ItemStack stack = storage[i];
             if (empty(stack)) continue;
-            if (mode == Mode.ON && (i < 9 || stack.hasItemMeta() || protectedMaterials.contains(stack.getType()))) continue;
+            if (mode == Mode.ON && (stack.hasItemMeta() || protectedMaterials.contains(stack.getType()))) continue;
             double unit = (double) quote.invoke(shops, p, stack);
             if (Double.isFinite(unit) && unit > 0) eligible.set(i);
         }
@@ -162,7 +162,7 @@ public final class AutoSell extends JavaPlugin implements TabExecutor {
         saveModes();
         switch (next) {
             case OFF -> p.sendMessage("§6AutoSell §7» §cDisabled.");
-            case ON -> p.sendMessage("§6AutoSell §7» §aEnabled. Shop-priced items in main storage sell automatically. Hotbar and modified items are protected.");
+            case ON -> p.sendMessage("§6AutoSell §7» §aEnabled. Shop-priced items in inventory and hotbar sell automatically. Modified items are protected.");
             case ALL -> p.sendMessage("§6AutoSell §7» §eALL mode: every shop-matching storage item can sell, including hotbar and exact-match custom items. Use /autosell off to stop.");
         }
         return true;
