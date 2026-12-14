@@ -1,0 +1,15 @@
+name: AutoSell
+version: '1.0.0'
+main: us.thezircon.play.autosell.AutoSell
+api-version: '26.4'
+depend: [SimplisticShops]
+commands:
+  autosell:
+    description: Automatically sell eligible inventory items through SimplisticShops
+    usage: /autosell [on|off|all|status]
+    permission: autosell.use
+permissions:
+  autosell.use:
+    default: true
+  autosell.all:
+    default: true
