@@ -1,0 +1,5 @@
+# No price list: SimplisticShops is the sole source of prices and payments.
+interval-ticks: 40
+# Normal mode only; ALL mode explicitly permits every shop-matching storage item.
+protected-materials: []
+disabled-worlds: []
